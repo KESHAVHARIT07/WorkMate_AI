@@ -5,11 +5,11 @@ from services.weaviate_service import WeaviateService
 
 class JiraTools:
     def __init__(self):
-        self.weaviate_service = WeaviateService()
-        self.server_url = "https://vaibhavharit040503.atlassian.net"
-        self.username = "vaibhavharit040503@gmail.com"
-        self.api_token = ""
-        self.project_key = "ETM"
+        # self.weaviate_service = WeaviateService()
+        # self.server_url = "https://vaibhavharit040503.atlassian.net"
+        # self.username = "vaibhavharit040503@gmail.com"
+        # self.api_token = ""
+        # self.project_key = "ETM"
         try:
             self.jira = JIRA(
                 server=self.server_url,
