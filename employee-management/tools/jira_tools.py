@@ -8,7 +8,7 @@ class JiraTools:
         self.weaviate_service = WeaviateService()
         self.server_url = "https://vaibhavharit040503.atlassian.net"
         self.username = "vaibhavharit040503@gmail.com"
-        self.api_token = "ATATT3xFfGF0r6qTTnPzKYoSJNui_-NW0aGue32jePTGd2SiM5kyxtlyM-ytMkkOW4ES1-aUx5MtY8BPhhQGmoPVtg4mcYQc-rxGpnp57OEkGhtMAXSBVBkVLmt4zQcNI59ylDR__etU0CacW4-CN7YrU09UveKW6ATyLtfwCWTfRLfNgp2fVVU=3E557199"
+        self.api_token = ""
         self.project_key = "ETM"
         try:
             self.jira = JIRA(
