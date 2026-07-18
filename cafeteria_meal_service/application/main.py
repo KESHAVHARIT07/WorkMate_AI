@@ -10,9 +10,9 @@ from weaviate.classes.query import Filter
 # Set up logger
 logger = logging.getLogger(__name__)
 
-WEAVIATE_URL = "http://0.0.0.0:8080"
+# WEAVIATE_URL = "http://0.0.0.0:8080"
 CSV_PATH = "indian_restaurants_with_detailed_summaries.csv"
-NOMIC_API_URL = "https://107.110.74.116/workspace_ashish_r1_itchatbot_infrence1/v1/embeddings"
+#  NOMIC_API_URL = "https://107.110.74.116/workspace_ashish_r1_itchatbot_infrence1/v1/embeddings"
 # class_name = "DelhiRestaurant"
 # class_name ="IndianRestaurant"
 # class_name = "FoodItems"
