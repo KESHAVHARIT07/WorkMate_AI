@@ -4,7 +4,7 @@
 
 An agentic AI assistant for employees. You ask in plain English, and WorkMate plans the steps, calls tools on three **MCP (Model Context Protocol) servers**, and gets the job done: checking or applying leave, answering HR policy questions, managing Jira tickets, or ordering lunch from the office cafeteria.
 
-**Live demo:** _add your Streamlit link here_. Click **"Try the live demo as a guest"**, no sign-up needed.
+**Live demo:** https://workmateai.streamlit.app. Click **"Try the live demo as a guest"**, no sign-up needed.
 
 ## What it can do
 
