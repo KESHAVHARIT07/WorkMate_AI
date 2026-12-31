@@ -1,28 +1,98 @@
 # WorkMate AI
 
-An agentic AI based on Model Context Protocol which works on natural language queries, does the task and gives response in natural language.
+An agentic AI assistant for employees. You ask in plain English, and WorkMate plans the steps, calls tools on three **MCP (Model Context Protocol) servers**, and gets the job done: checking or applying leave, answering HR policy questions, managing Jira tickets, or ordering lunch from the office cafeteria.
 
+**Live demo:** _add your Streamlit link here_. Click **"Try the live demo as a guest"**, no sign-up needed.
 
-## Follow these steps to run the whole project:
+## What it can do
 
-1. Run the backend 1 (employee-management):
+| Area | Example requests | MCP tools |
+|---|---|---|
+| HR and leave | "How many leaves do I have left?", "Apply sick leave for tomorrow", "Cancel my leave on Friday", "Who is my manager?" | `get_my_profile`, `get_employee_details`, `search_employees`, `get_leave_balance`, `list_leave_applications`, `apply_leave`, `cancel_leave` |
+| HR handbook (RAG) | "Can I carry forward unused leaves?", "How many WFH days are allowed?" | `search_hr_policy` |
+| Jira | "Show my To Do tickets", "Create a high priority ticket for the Safari crash", "Move WM-101 to Done" | `list_my_tickets`, `get_ticket`, `create_ticket`, `update_ticket_status`, `add_comment` |
+| Cafeteria (RAG) | "Suggest a high-protein veg lunch under ₹150", "Order F307", "What's my wallet balance?" | `search_menu`, `get_food_details`, `get_wallet_balance`, `place_order`, `list_my_orders` |
 
-    1. Run the MCP server by the command : uv run scripts/server.py
+It also handles multi-step requests, for example *"apply casual leave next Monday and write an email to my manager about it"*. Every answer shows the MCP tool calls the agent made, so you can follow its reasoning.
 
-    2. Run the MCP Client by the command : uv run client/main.py
+## How it works
 
-2. Run the backend 2 (cafeteria_meal_service):
+```mermaid
+flowchart LR
+    U[Employee] --> S[Streamlit app]
+    S --> A[Gemini agent<br/>function calling loop]
+    A <-->|MCP client| G[MCP gateway]
+    G --> HR[HR MCP server]
+    G --> J[Jira MCP server]
+    G --> C[Cafeteria MCP server]
+    HR --> D[(SQLite)]
+    J --> D
+    C --> D
+    HR --> R[TF-IDF retriever<br/>HR handbook]
+    C --> R2[TF-IDF retriever<br/>menu]
+```
 
-    1. make a virtual environment and install all the dependencies given in the requirements.txt (if imports fail, manually install missing packages )
+1. The agent connects an MCP client to the gateway and lists the tools of all three servers.
+2. Gemini gets the user's message plus the tool definitions and decides which tools to call.
+3. The tools run through MCP and their results go back to Gemini. This repeats (up to 6 rounds) until it can answer.
+4. Personal tools always act for the logged-in employee. The employee ID comes from the session, not from the model, so the model cannot act for someone else.
 
-    2. Run the application server by the command : uvicorn application.main:app --port 8000
+Each MCP server is a separate [FastMCP](https://gofastmcp.com) server and can run alone over HTTP (`python -m workmate.mcp_servers.hr_server`). The app mounts all three in one process so the demo runs on free hosting.
 
-    3. Run the MCP server by the command: python3 mcp_server/main.py
+## Project structure
 
-    4. Run the MCP client by the command: uvicorn mcp_client/main.py --port 7123
+```
+streamlit_app.py              Streamlit UI (login, guest demo, dashboard, chat)
+workmate/
+  agent.py                    Gemini agent: tool-calling loop over MCP
+  gateway.py                  Mounts the three MCP servers
+  db.py                       SQLite storage, demo data seeding, per-guest databases
+  retriever.py                TF-IDF retrieval for the handbook and menu
+  mcp_servers/
+    hr_server.py              HR, leave and handbook tools
+    jira_server.py            Jira ticket tools
+    cafeteria_server.py       Menu, wallet and ordering tools
+data/
+  employees.csv               1,000 sample employees
+  menu.csv                    45 cafeteria dishes
+  hr_policy.md                Sample employee handbook
+```
 
-3. Now Run the frontend (app) by the command: uv run streamlit run main.py
+## Run it locally
 
+You need Python 3.11+ and a free Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey).
 
+```bash
+git clone https://github.com/KESHAVHARIT07/WorkMate_AI.git
+cd WorkMate_AI
+python -m venv .venv
+# Windows: .venv\Scripts\activate     macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+```
 
+Copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and paste your key into it. Then run:
 
+```bash
+streamlit run streamlit_app.py
+```
+
+Open http://localhost:8501 and click **Try the live demo as a guest**, or log in with employee ID `1` and password `demo123`.
+
+## Deploy (free) on Streamlit Community Cloud
+
+1. Push this repo to GitHub.
+2. Go to [share.streamlit.io](https://share.streamlit.io), click **Create app**, pick this repo, branch `main`, main file `streamlit_app.py`.
+3. Under **Advanced settings > Secrets**, paste:
+   ```toml
+   GEMINI_API_KEY = "your-key"
+   GEMINI_MODEL = "gemini-3.5-flash-lite"
+   ```
+4. Deploy. The demo data is seeded automatically on the first start.
+
+## Tech stack
+
+Python, Streamlit, Gemini (google-genai, native function calling), FastMCP / Model Context Protocol, SQLite, scikit-learn (TF-IDF retrieval), bcrypt.
+
+## History
+
+WorkMate was first built on an organization's private infrastructure: a self-hosted Qwen3 model, a Nomic embedding service, Weaviate and a Jira Cloud account. Those services are only reachable inside that network, so this version replaces them with Gemini, SQLite with TF-IDF retrieval, and a built-in Jira-style tracker with sample data, while keeping the same agent and MCP server design.
