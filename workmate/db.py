@@ -17,6 +17,7 @@ import shutil
 import sqlite3
 import tempfile
 import uuid
+from contextlib import contextmanager
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -51,11 +52,21 @@ current_db: contextvars.ContextVar[str] = contextvars.ContextVar("current_db", d
 current_emp: contextvars.ContextVar[str] = contextvars.ContextVar("current_emp", default=DEMO_EMP_ID)
 
 
-def connect(path: str | None = None) -> sqlite3.Connection:
+@contextmanager
+def connect(path: str | None = None):
+    """Open the database, commit on success, and always close the file.
+    (sqlite3's own "with" only commits; an open file can't be deleted on Windows.)"""
     conn = sqlite3.connect(path or current_db.get(), timeout=10)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
-    return conn
+    try:
+        yield conn
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
 
 
 SCHEMA = """
