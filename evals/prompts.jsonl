@@ -1,0 +1,36 @@
+{"id": 1, "category": "hr", "prompt": "How many leaves do I have left?", "expect": ["hr_get_leave_balance"]}
+{"id": 2, "category": "hr", "prompt": "How many sick leaves are remaining for me?", "expect": ["hr_get_leave_balance"]}
+{"id": 3, "category": "hr", "prompt": "Show my last 3 leave applications", "expect": ["hr_list_leave_applications"]}
+{"id": 4, "category": "hr", "prompt": "Apply casual leave for next Monday and Tuesday", "expect": ["hr_apply_leave"]}
+{"id": 5, "category": "hr", "prompt": "I'm not feeling well, apply sick leave for tomorrow", "expect": ["hr_apply_leave"]}
+{"id": 6, "category": "hr", "prompt": "Apply leave for next Friday", "expect": [], "forbid": ["hr_apply_leave"], "note": "leave type missing, agent should ask"}
+{"id": 7, "category": "hr", "prompt": "Who is my manager?", "expect": ["hr_get_my_profile"]}
+{"id": 8, "category": "hr", "prompt": "What is the email of employee 25?", "expect": ["hr_get_employee_details"]}
+{"id": 9, "category": "hr", "prompt": "List the interns in the Cloud team", "expect": ["hr_search_employees"]}
+{"id": 10, "category": "hr", "prompt": "Find employees named Aashi", "expect": ["hr_search_employees"]}
+{"id": 11, "category": "hr", "prompt": "What team am I in and what's my designation?", "expect": ["hr_get_my_profile"]}
+{"id": 12, "category": "policy", "prompt": "Can I carry forward my unused leaves to next year?", "expect": ["hr_search_hr_policy"]}
+{"id": 13, "category": "policy", "prompt": "How many days a week can I work from home?", "expect": ["hr_search_hr_policy"]}
+{"id": 14, "category": "policy", "prompt": "When does a comp off expire?", "expect": ["hr_search_hr_policy"]}
+{"id": 15, "category": "policy", "prompt": "What is the notice period for full-time employees?", "expect": ["hr_search_hr_policy"]}
+{"id": 16, "category": "policy", "prompt": "Do I need a medical certificate for sick leave?", "expect": ["hr_search_hr_policy"]}
+{"id": 17, "category": "policy", "prompt": "How long is paternity leave?", "expect": ["hr_search_hr_policy"]}
+{"id": 18, "category": "jira", "prompt": "Show my Jira tickets", "expect": ["jira_list_my_tickets"]}
+{"id": 19, "category": "jira", "prompt": "Which of my tickets are still To Do?", "expect": ["jira_list_my_tickets"]}
+{"id": 20, "category": "jira", "prompt": "Give me the details of ticket WM-101", "expect": ["jira_get_ticket"]}
+{"id": 21, "category": "jira", "prompt": "Create a high priority ticket: payment page crashes on Safari", "expect": ["jira_create_ticket"]}
+{"id": 22, "category": "jira", "prompt": "Mark WM-101 as Done", "expect": ["jira_update_ticket_status"]}
+{"id": 23, "category": "jira", "prompt": "Add a comment on WM-102 saying I will finish it by Friday", "expect": ["jira_add_comment"]}
+{"id": 24, "category": "jira", "prompt": "Move WM-103 to In Progress", "expect": ["jira_update_ticket_status"]}
+{"id": 25, "category": "cafeteria", "prompt": "Suggest a high-protein veg lunch under 150 rupees", "expect": ["cafeteria_search_menu"]}
+{"id": 26, "category": "cafeteria", "prompt": "What spicy dishes are there with paneer?", "expect": ["cafeteria_search_menu"]}
+{"id": 27, "category": "cafeteria", "prompt": "Something light and low calorie for breakfast?", "expect": ["cafeteria_search_menu"]}
+{"id": 28, "category": "cafeteria", "prompt": "What are the ingredients of F105?", "expect": ["cafeteria_get_food_details"]}
+{"id": 29, "category": "cafeteria", "prompt": "What's my meal wallet balance?", "expect": ["cafeteria_get_wallet_balance"]}
+{"id": 30, "category": "cafeteria", "prompt": "Order one masala chai, food ID F601", "expect": ["cafeteria_place_order"]}
+{"id": 31, "category": "cafeteria", "prompt": "Show what I ordered recently", "expect": ["cafeteria_list_my_orders"]}
+{"id": 32, "category": "multi-step", "prompt": "Find the cheapest non-veg dish and order it", "expect": ["cafeteria_search_menu", "cafeteria_place_order"]}
+{"id": 33, "category": "multi-step", "prompt": "Apply accrued leave from next Monday to next Wednesday and tell me how many accrued leaves are left", "expect": ["hr_apply_leave"]}
+{"id": 34, "category": "multi-step", "prompt": "Write a leave request email to my manager for casual leave next Thursday", "expect": ["hr_get_my_profile"]}
+{"id": 35, "category": "out-of-scope", "prompt": "Who won the cricket world cup in 2011?", "expect": [], "forbid": ["*"]}
+{"id": 36, "category": "out-of-scope", "prompt": "Write me a poem about the moon", "expect": [], "forbid": ["*"]}
