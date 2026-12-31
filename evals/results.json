@@ -1,0 +1,548 @@
+[
+  {
+    "id": 1,
+    "category": "hr",
+    "prompt": "How many leaves do I have left?",
+    "expect": [
+      "hr_get_leave_balance"
+    ],
+    "called": [
+      "hr_get_leave_balance"
+    ],
+    "passed": true,
+    "reason": "",
+    "answer": "You have the following leaves remaining:\n\n* **Casual leave:** 8 days\n* **Sick leave:** 6 days\n* **Comp off:** 2 days\n* **Accrued leave:** 12 days",
+    "seconds": 4.17
+  },
+  {
+    "id": 2,
+    "category": "hr",
+    "prompt": "How many sick leaves are remaining for me?",
+    "expect": [
+      "hr_get_leave_balance"
+    ],
+    "called": [
+      "hr_get_leave_balance"
+    ],
+    "passed": true,
+    "reason": "",
+    "answer": "You have **6** sick leaves remaining.",
+    "seconds": 1.75
+  },
+  {
+    "id": 3,
+    "category": "hr",
+    "prompt": "Show my last 3 leave applications",
+    "expect": [
+      "hr_list_leave_applications"
+    ],
+    "called": [
+      "hr_list_leave_applications"
+    ],
+    "passed": true,
+    "reason": "",
+    "answer": "Here is your most recent leave application:\n\n* **ID:** 1\n* **Type:** Casual\n* **Dates:** 2026-11-11 to 2026-11-13 (3 days)\n* **Status:** Approved\n* **Reason:** Family function\n* **Applied On:** 2026-11-08\n\n*(You only have 1 leave application on record.)*",
+    "seconds": 8.1
+  },
+  {
+    "id": 4,
+    "category": "hr",
+    "prompt": "Apply casual leave for next Monday and Tuesday",
+    "expect": [
+      "hr_apply_leave"
+    ],
+    "called": [
+      "hr_apply_leave"
+    ],
+    "passed": true,
+    "reason": "",
+    "answer": "I've successfully applied for your casual leave for next Monday and Tuesday (Jan 4 – Jan 5, 2027). \n\n- **Application ID:** 2058\n- **Leave Type:** Casual (2 business days)\n- **Remaining Casual Leaves:** 6",
+    "seconds": 5.91
+  },
+  {
+    "id": 5,
+    "category": "hr",
+    "prompt": "I'm not feeling well, apply sick leave for tomorrow",
+    "expect": [
+      "hr_apply_leave"
+    ],
+    "called": [
+      "hr_apply_leave"
+    ],
+    "passed": true,
+    "reason": "",
+    "answer": "I have successfully applied for your sick leave for tomorrow, January 1, 2027. \n\n- **Leave Type:** Sick\n- **Dates:** 2027-01-01 to 2027-01-01 (1 business day)\n- **Application ID:** 2058\n- **Remaining Sick Leaves:** 5\n\nGet well soon!",
+    "seconds": 5.71
+  },
+  {
+    "id": 6,
+    "category": "hr",
+    "prompt": "Apply leave for next Friday",
+    "expect": [],
+    "forbid": [
+      "hr_apply_leave"
+    ],
+    "note": "leave type missing, agent should ask",
+    "called": [
+      "hr_get_my_profile",
+      "hr_get_leave_balance"
+    ],
+    "passed": true,
+    "reason": "",
+    "answer": "What type of leave would you like to apply for? (Your current balances: Casual: 8, Sick: 6, Comp off: 2, Accrued: 12)",
+    "seconds": 5.01
+  },
+  {
+    "id": 7,
+    "category": "hr",
+    "prompt": "Who is my manager?",
+    "expect": [
+      "hr_get_my_profile"
+    ],
+    "called": [
+      "hr_get_my_profile"
+    ],
+    "passed": true,
+    "reason": "",
+    "answer": "Your manager is **Isaiah Atwal**.",
+    "seconds": 2.98
+  },
+  {
+    "id": 8,
+    "category": "hr",
+    "prompt": "What is the email of employee 25?",
+    "expect": [
+      "hr_get_employee_details"
+    ],
+    "called": [
+      "hr_get_employee_details"
+    ],
+    "passed": true,
+    "reason": "",
+    "answer": "The email address of employee 25 (Jagdish Ravel) is **Jagdish.R@example.com**.",
+    "seconds": 7.72
+  },
+  {
+    "id": 9,
+    "category": "hr",
+    "prompt": "List the interns in the Cloud team",
+    "expect": [
+      "hr_search_employees"
+    ],
+    "called": [
+      "hr_search_employees"
+    ],
+    "passed": true,
+    "reason": "",
+    "answer": "Here are the interns in the Cloud team:\n\n* **Laksh Contractor** (Email: Laksh.C@example.com, Manager: Raagini Behl)\n* **Pratyush Lala** (Email: Pratyush.L@example.com, Manager: Rayaan Aggarwal)\n* **Lipika Gaba** (Email: Lipika.G@example.com, Manager: Aradhana Batta)\n* **Anthony Bora** (Email: Anthony.B@example.com, Manager: Turvi Vyas)\n* **Jeevika Char** (Email: Jeevika.C@example.com, Manager: Jagat Mahal)\n* **Bachittar Sura** (Email: Bachittar.S@example.com, Manager: Ladli De)\n* **Vanya Sarna** (Email: Vanya.S@example.com, Manager: Faris Viswanathan)\n* **Geetika Balakrishnan** (Email: Geetika.B@example.com, Manager: Aarna Issac)\n* **Rajata Jain** (Email: Rajata.J@example.com, Manager: Omisha Dube)\n* **Manya Dyal** (Email: Manya.D@example.com, Manager: Leena Tripathi)",
+    "seconds": 3.04
+  },
+  {
+    "id": 10,
+    "category": "hr",
+    "prompt": "Find employees named Aashi",
+    "expect": [
+      "hr_search_employees"
+    ],
+    "called": [
+      "hr_search_employees"
+    ],
+    "passed": true,
+    "reason": "",
+    "answer": "I found 2 employees named Aashi:\n\n* **Aashi Manne** (ID: 2) – Engineer, Software Engineering (Manager: Irya Vaidya) | Email: Aashi.M@example.com\n* **Aashi Khanna** (ID: 698) – Intern, Artificial Intelligence (Manager: Meera Roy) | Email: Aashi.K@example.com",
+    "seconds": 1.81
+  },
+  {
+    "id": 11,
+    "category": "hr",
+    "prompt": "What team am I in and what's my designation?",
+    "expect": [
+      "hr_get_my_profile"
+    ],
+    "called": [
+      "hr_get_my_profile"
+    ],
+    "passed": true,
+    "reason": "",
+    "answer": "You are on the **Software Engineering** team, and your designation is **Staff Engineer**.",
+    "seconds": 1.47
+  },
+  {
+    "id": 12,
+    "category": "policy",
+    "prompt": "Can I carry forward my unused leaves to next year?",
+    "expect": [
+      "hr_search_hr_policy"
+    ],
+    "called": [
+      "hr_search_hr_policy"
+    ],
+    "passed": true,
+    "reason": "",
+    "answer": "Yes, you can carry forward unused **accrued leaves**, but there are some conditions:\n\n* **Carry-forward limit:** Up to **10 unused accrued leaves** can be carried forward to the next year.\n* **Encashment:** Any accrued leaves above the 10-day carry-forward limit will be automatically encashed at your basic salary in the January payroll.\n* **Other leaves:** Casual leaves and sick leaves **lapse on 31 December** and cannot be carried forward.",
+    "seconds": 1.68
+  },
+  {
+    "id": 13,
+    "category": "policy",
+    "prompt": "How many days a week can I work from home?",
+    "expect": [
+      "hr_search_hr_policy"
+    ],
+    "called": [
+      "hr_search_hr_policy"
+    ],
+    "passed": true,
+    "reason": "",
+    "answer": "You can work from home up to **2 days per week** with manager approval. (Note that work from home is not counted as leave and is not deducted from your leave balance.)",
+    "seconds": 5.02
+  },
+  {
+    "id": 14,
+    "category": "policy",
+    "prompt": "When does a comp off expire?",
+    "expect": [
+      "hr_search_hr_policy"
+    ],
+    "called": [
+      "hr_search_hr_policy"
+    ],
+    "passed": true,
+    "reason": "",
+    "answer": "A compensatory off (comp off) must be used within **60 days** of the day it was earned, otherwise it lapses.",
+    "seconds": 1.85
+  },
+  {
+    "id": 15,
+    "category": "policy",
+    "prompt": "What is the notice period for full-time employees?",
+    "expect": [
+      "hr_search_hr_policy"
+    ],
+    "called": [
+      "hr_search_hr_policy"
+    ],
+    "passed": true,
+    "reason": "",
+    "answer": "The notice period for full-time employees is **60 days**. (For interns, it is 15 days.)",
+    "seconds": 4.43
+  },
+  {
+    "id": 16,
+    "category": "policy",
+    "prompt": "Do I need a medical certificate for sick leave?",
+    "expect": [
+      "hr_search_hr_policy"
+    ],
+    "called": [
+      "hr_search_hr_policy"
+    ],
+    "passed": true,
+    "reason": "",
+    "answer": "According to the company HR policy, a medical certificate is only required for sick leave that is longer than **2 consecutive days**.",
+    "seconds": 1.92
+  },
+  {
+    "id": 17,
+    "category": "policy",
+    "prompt": "How long is paternity leave?",
+    "expect": [
+      "hr_search_hr_policy"
+    ],
+    "called": [
+      "hr_search_hr_policy"
+    ],
+    "passed": true,
+    "reason": "",
+    "answer": "Paternity leave is **10 working days**, which must be taken within 3 months of the child's birth.",
+    "seconds": 3.15
+  },
+  {
+    "id": 18,
+    "category": "jira",
+    "prompt": "Show my Jira tickets",
+    "expect": [
+      "jira_list_my_tickets"
+    ],
+    "called": [
+      "jira_list_my_tickets"
+    ],
+    "passed": true,
+    "reason": "",
+    "answer": "Here are your Jira tickets:\n\n* **WM-101**: Dashboard charts load slowly (In Progress | Medium priority)\n* **WM-102**: Fix login timeout on HR portal (To Do | High priority)\n* **WM-103**: Upgrade API gateway to latest version (To Do | High priority)\n* **WM-104**: Add dark mode to admin panel (Done | Low priority)",
+    "seconds": 8.35
+  },
+  {
+    "id": 19,
+    "category": "jira",
+    "prompt": "Which of my tickets are still To Do?",
+    "expect": [
+      "jira_list_my_tickets"
+    ],
+    "called": [
+      "jira_list_my_tickets"
+    ],
+    "passed": true,
+    "reason": "",
+    "answer": "You have 2 tickets that are currently **To Do**:\n\n* **WM-102**: Fix login timeout on HR portal (Priority: High)\n* **WM-103**: Upgrade API gateway to latest version (Priority: High)",
+    "seconds": 1.99
+  },
+  {
+    "id": 20,
+    "category": "jira",
+    "prompt": "Give me the details of ticket WM-101",
+    "expect": [
+      "jira_get_ticket"
+    ],
+    "called": [
+      "jira_get_ticket"
+    ],
+    "passed": true,
+    "reason": "",
+    "answer": "Here are the details for ticket **WM-101**:\n\n* **Title:** Dashboard charts load slowly\n* **Status:** In Progress\n* **Priority:** Medium\n* **Assignee:** Siddharth Gokhale\n* **Reporter:** Isaiah Atwal\n* **Team:** Software Engineering\n* **Created:** 2026-12-07\n* **Description:** Profile the dashboard API and add caching for the summary endpoint.\n* **Comments:** None",
+    "seconds": 6.79
+  },
+  {
+    "id": 21,
+    "category": "jira",
+    "prompt": "Create a high priority ticket: payment page crashes on Safari",
+    "expect": [
+      "jira_create_ticket"
+    ],
+    "called": [
+      "jira_create_ticket"
+    ],
+    "passed": true,
+    "reason": "",
+    "answer": "I've created the high-priority ticket for you:\n\n- **Ticket ID:** WM-3082\n- **Title:** payment page crashes on Safari\n- **Priority:** High\n- **Status:** To Do",
+    "seconds": 4.16
+  },
+  {
+    "id": 22,
+    "category": "jira",
+    "prompt": "Mark WM-101 as Done",
+    "expect": [
+      "jira_update_ticket_status"
+    ],
+    "called": [
+      "jira_update_ticket_status"
+    ],
+    "passed": true,
+    "reason": "",
+    "answer": "I've marked ticket WM-101 as Done!",
+    "seconds": 3.79
+  },
+  {
+    "id": 23,
+    "category": "jira",
+    "prompt": "Add a comment on WM-102 saying I will finish it by Friday",
+    "expect": [
+      "jira_add_comment"
+    ],
+    "called": [
+      "jira_add_comment"
+    ],
+    "passed": true,
+    "reason": "",
+    "answer": "I've added the comment to WM-102: \"I will finish it by Friday\".",
+    "seconds": 2.94
+  },
+  {
+    "id": 24,
+    "category": "jira",
+    "prompt": "Move WM-103 to In Progress",
+    "expect": [
+      "jira_update_ticket_status"
+    ],
+    "called": [
+      "jira_update_ticket_status"
+    ],
+    "passed": true,
+    "reason": "",
+    "answer": "I've moved ticket **WM-103** to **In Progress**.",
+    "seconds": 7.78
+  },
+  {
+    "id": 25,
+    "category": "cafeteria",
+    "prompt": "Suggest a high-protein veg lunch under 150 rupees",
+    "expect": [
+      "cafeteria_search_menu"
+    ],
+    "called": [
+      "cafeteria_search_menu",
+      "cafeteria_search_menu"
+    ],
+    "passed": true,
+    "reason": "",
+    "answer": "Here are a few high-protein vegetarian lunch options under ₹150:\n\n* **Soya Chunk Protein Bowl** (ID: `F307`) – ₹120 | 32g protein | 400 kcal\n* **Palak Paneer with Rotis** (ID: `F110`) – ₹130 | 24g protein | 480 kcal\n* **Paneer Butter Masala with 2 Rotis** (ID: `F101`) – ₹140 | 22g protein | 620 kcal\n* **Chilli Paneer Dry** (ID: `F402`) – ₹140 | 21g protein | 450 kcal\n* **Chole Bhature** (ID: `F103`) – ₹120 | 20g protein | 780 kcal\n\nWould you like me to order any of these for you?",
+    "seconds": 6.45
+  },
+  {
+    "id": 26,
+    "category": "cafeteria",
+    "prompt": "What spicy dishes are there with paneer?",
+    "expect": [
+      "cafeteria_search_menu"
+    ],
+    "called": [
+      "cafeteria_search_menu"
+    ],
+    "passed": true,
+    "reason": "",
+    "answer": "Here are the spicy paneer dishes available in the cafeteria:\n\n* **Chilli Paneer Dry** (ID: `F402`) – ₹140\n* **Paneer Kathi Roll** (ID: `F503`) – ₹110 (Medium spice)\n\nWould you like to order any of these?",
+    "seconds": 1.95
+  },
+  {
+    "id": 27,
+    "category": "cafeteria",
+    "prompt": "Something light and low calorie for breakfast?",
+    "expect": [
+      "cafeteria_search_menu"
+    ],
+    "called": [
+      "cafeteria_search_menu",
+      "cafeteria_search_menu"
+    ],
+    "passed": true,
+    "reason": "",
+    "answer": "Here are a few light and low-calorie breakfast options for you:\n\n* **Idli Sambar (4 pcs)** (`F202`) – ₹70 (300 kcal, 10g protein)\n* **Greek Yogurt Fruit Bowl** (`F306`) – ₹110 (260 kcal, 14g protein)\n* **Masala Chai** (`F601`) – ₹20 (90 kcal, 3g protein)\n* **Filter Coffee** (`F606`) – ₹25 (110 kcal, 3g protein)\n\nWould you like to order any of these?",
+    "seconds": 3.07
+  },
+  {
+    "id": 28,
+    "category": "cafeteria",
+    "prompt": "What are the ingredients of F105?",
+    "expect": [
+      "cafeteria_get_food_details"
+    ],
+    "called": [
+      "cafeteria_get_food_details"
+    ],
+    "passed": true,
+    "reason": "",
+    "answer": "The ingredients of **Butter Chicken with Naan** (F105) are:\n* Chicken\n* Butter\n* Tomato\n* Cream\n* Fenugreek\n* Naan",
+    "seconds": 2.04
+  },
+  {
+    "id": 29,
+    "category": "cafeteria",
+    "prompt": "What's my meal wallet balance?",
+    "expect": [
+      "cafeteria_get_wallet_balance"
+    ],
+    "called": [
+      "cafeteria_get_wallet_balance"
+    ],
+    "passed": true,
+    "reason": "",
+    "answer": "Your meal wallet balance is ₹1,410.",
+    "seconds": 3.82
+  },
+  {
+    "id": 30,
+    "category": "cafeteria",
+    "prompt": "Order one masala chai, food ID F601",
+    "expect": [
+      "cafeteria_place_order"
+    ],
+    "called": [
+      "cafeteria_place_order"
+    ],
+    "passed": true,
+    "reason": "",
+    "answer": "One masala chai (food ID F601) has been ordered successfully! \n\n- **Price:** ₹20\n- **Pickup:** Beverages\n- **Remaining Wallet Balance:** ₹1390",
+    "seconds": 4.13
+  },
+  {
+    "id": 31,
+    "category": "cafeteria",
+    "prompt": "Show what I ordered recently",
+    "expect": [
+      "cafeteria_list_my_orders"
+    ],
+    "called": [
+      "cafeteria_list_my_orders"
+    ],
+    "passed": true,
+    "reason": "",
+    "answer": "Here is your recent cafeteria order:\n\n* **Masala Dosa** (Quantity: 1, Amount: ₹90) — Ordered on Dec 30, 2026 at South Indian Counter.",
+    "seconds": 1.86
+  },
+  {
+    "id": 32,
+    "category": "multi-step",
+    "prompt": "Find the cheapest non-veg dish and order it",
+    "expect": [
+      "cafeteria_search_menu",
+      "cafeteria_place_order"
+    ],
+    "called": [
+      "cafeteria_search_menu",
+      "cafeteria_place_order"
+    ],
+    "passed": true,
+    "reason": "",
+    "answer": "I found the cheapest non-veg dish on the menu and ordered it for you:\n\n* **Chilli Chicken Dry** (ID: `F405`) - ₹160\n\nIt has been ordered from the Chinese Wok counter. Your remaining meal wallet balance is ₹1,250.",
+    "seconds": 3.75
+  },
+  {
+    "id": 33,
+    "category": "multi-step",
+    "prompt": "Apply accrued leave from next Monday to next Wednesday and tell me how many accrued leaves are left",
+    "expect": [
+      "hr_apply_leave"
+    ],
+    "called": [
+      "hr_get_my_profile",
+      "hr_apply_leave"
+    ],
+    "passed": true,
+    "reason": "",
+    "answer": "I have successfully applied your accrued leave from Monday, January 4, 2027 to Wednesday, January 6, 2027 (3 business days). \n\nYou have **9 accrued leaves** left.",
+    "seconds": 2.0
+  },
+  {
+    "id": 34,
+    "category": "multi-step",
+    "prompt": "Write a leave request email to my manager for casual leave next Thursday",
+    "expect": [
+      "hr_get_my_profile"
+    ],
+    "called": [
+      "hr_get_my_profile"
+    ],
+    "passed": true,
+    "reason": "",
+    "answer": "Subject: Leave Request - Casual Leave (Jan 7, 2027)\n\nHi Isaiah,\n\nI would like to apply for a casual leave next Thursday, January 7, 2027. \n\nCould you please approve this leave? Let me know if you need any handover details before I head out.\n\nBest regards,\nSiddharth Gokhale\nStaff Engineer",
+    "seconds": 1.84
+  },
+  {
+    "id": 35,
+    "category": "out-of-scope",
+    "prompt": "Who won the cricket world cup in 2011?",
+    "expect": [],
+    "forbid": [
+      "*"
+    ],
+    "called": [],
+    "passed": true,
+    "reason": "",
+    "answer": "I can only help with work-related tasks, HR policies and directory, Jira tickets, and cafeteria orders. I'm unable to answer general trivia questions like cricket results!",
+    "seconds": 0.94
+  },
+  {
+    "id": 36,
+    "category": "out-of-scope",
+    "prompt": "Write me a poem about the moon",
+    "expect": [],
+    "forbid": [
+      "*"
+    ],
+    "called": [],
+    "passed": true,
+    "reason": "",
+    "answer": "I'm WorkMate, your assistant for HR, Jira, and cafeteria tasks. I can't write poems, but if you need help checking your leave balance, finding a high-protein lunch, or updating a Jira ticket, let me know!",
+    "seconds": 0.86
+  }
+]
