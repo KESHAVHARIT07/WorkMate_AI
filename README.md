@@ -1,5 +1,7 @@
 # WorkMate AI
 
+[![tests](https://github.com/KESHAVHARIT07/WorkMate_AI/actions/workflows/tests.yml/badge.svg)](https://github.com/KESHAVHARIT07/WorkMate_AI/actions/workflows/tests.yml)
+
 An agentic AI assistant for employees. You ask in plain English, and WorkMate plans the steps, calls tools on three **MCP (Model Context Protocol) servers**, and gets the job done: checking or applying leave, answering HR policy questions, managing Jira tickets, or ordering lunch from the office cafeteria.
 
 **Live demo:** _add your Streamlit link here_. Click **"Try the live demo as a guest"**, no sign-up needed.
@@ -14,6 +16,12 @@ An agentic AI assistant for employees. You ask in plain English, and WorkMate pl
 | Cafeteria (RAG) | "Suggest a high-protein veg lunch under ₹150", "Order F307", "What's my wallet balance?" | `search_menu`, `get_food_details`, `get_wallet_balance`, `place_order`, `list_my_orders` |
 
 It also handles multi-step requests, for example *"apply casual leave next Monday and write an email to my manager about it"*. Every answer shows the MCP tool calls the agent made, so you can follow its reasoning.
+
+## Screenshots
+
+| Guest login | Dashboard | Jira tickets |
+|---|---|---|
+| ![Login page with guest demo button](docs/login.png) | ![Employee dashboard](docs/dashboard.png) | ![Jira tickets page](docs/jira.png) |
 
 ## How it works
 
@@ -43,6 +51,8 @@ Each MCP server is a separate [FastMCP](https://gofastmcp.com) server and can ru
 
 ```
 streamlit_app.py              Streamlit UI (login, guest demo, dashboard, chat)
+tests/                        pytest suite (runs in GitHub Actions)
+evals/                        Tool-call accuracy evaluation (36 prompts)
 workmate/
   agent.py                    Gemini agent: tool-calling loop over MCP
   gateway.py                  Mounts the three MCP servers
@@ -57,6 +67,21 @@ data/
   menu.csv                    45 cafeteria dishes
   hr_policy.md                Sample employee handbook
 ```
+
+## Testing and evaluation
+
+**Tests:** 25 pytest tests cover the database seeding, guest isolation, every MCP tool (including permission checks such as not cancelling another employee's leave), the retriever, and the agent loop with a scripted Gemini stand-in. They run on every push with GitHub Actions on Python 3.12 and 3.13.
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+**Agent evaluation:** [evals/run_eval.py](evals/run_eval.py) sends 36 prompts to the real agent (HR, handbook, Jira, cafeteria, multi-step and out-of-scope requests) and checks that it calls the right MCP tools, and asks instead of guessing when information is missing.
+
+<!-- eval-start -->
+**Tool-call accuracy: 100.0% (36/36 prompts)** with `gemini-3.5-flash-lite` on 2026-12-31. By category: hr 100%, policy 100%, jira 100%, cafeteria 100%, multi-step 100%, out-of-scope 100%. Full table: [evals/results.md](evals/results.md).
+<!-- eval-end -->
 
 ## Run it locally
 
