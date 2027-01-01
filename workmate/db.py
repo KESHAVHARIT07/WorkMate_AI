@@ -199,7 +199,7 @@ def _seed(conn: sqlite3.Connection) -> None:
                  (DEMO_EMP_ID,))
     demo_tickets = conn.execute("SELECT ticket_id FROM jira_tickets WHERE assignee_id=? ORDER BY ticket_id",
                                 (DEMO_EMP_ID,)).fetchall()
-    for row, status in zip(demo_tickets, ["In Progress", "To Do", "To Do", "Done"]):
+    for row, status in zip(demo_tickets, ["In Progress", "To Do", "To Do", "Done"], strict=False):
         conn.execute("UPDATE jira_tickets SET status=? WHERE ticket_id=?", (status, row["ticket_id"]))
     conn.execute(
         "INSERT INTO users VALUES (?,?)",

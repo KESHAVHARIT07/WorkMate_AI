@@ -127,7 +127,7 @@ async def main() -> None:
     args = ap.parse_args()
 
     llm = GeminiLLM(load_key())
-    cases = [json.loads(l) for l in (HERE / "prompts.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    cases = [json.loads(line) for line in (HERE / "prompts.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
     if args.limit:
         cases = cases[: args.limit]
 

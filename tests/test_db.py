@@ -3,7 +3,9 @@ from workmate import db
 
 def test_seed_counts(guest_db):
     with db.connect(guest_db) as conn:
-        count = lambda t: conn.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
+        def count(table):
+            return conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+
         assert count("employees") == 1000
         assert count("leave_balance") == 1000
         assert count("wallets") == 1000
